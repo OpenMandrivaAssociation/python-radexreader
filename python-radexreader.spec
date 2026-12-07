@@ -19,7 +19,7 @@ de débrancher l'appareil après l'installation.}
 
 Name:          python-radexreader
 Version:       1.3.0
-Release:       2
+Release:       3
 Summary:       %{common_summary_en}
 Summary(fr):   %{common_summary_fr}
 License:       GPL-2.0-or-later
@@ -28,22 +28,14 @@ Source0:       %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
 BuildArch:     noarch
 BuildRequires: aspell-fr
-
-%description %{common_description_en}
-%description -l fr %{common_description_fr}
-
-
-%package -n python3-radexreader
-Summary:       %{common_summary_en}
-Summary(fr):   %{common_summary_fr}
-
-BuildRequires: pkgconfig(python3)
+BuildRequires: pkgconfig(python)
 BuildRequires: python%{pyver}dist(setuptools)
 Requires:      python%{pyver}dist(pyusb)
 Requires:      python%{pyver}dist(pyserial)
+%rename        python3-radexreader
 
-%description -n python3-radexreader %{common_description_en}
-%description -n python3-radexreader -l fr %{common_description_fr}
+%description %{common_description_en}
+%description -l fr %{common_description_fr}
 
 
 %prep
@@ -62,7 +54,7 @@ install -Dpm 644 ../data/radexreader.1 %{buildroot}%{_mandir}/man1/radexreader.1
 install -Dpm 644 ../data/radexreader.fr.1 %{buildroot}%{_mandir}/fr/man1/radexreader.1
 install -Dpm 644 ../scripts/debian/python3-radexreader.udev %{buildroot}/lib/udev/rules.d/60-%{name}.rules
 
-%files -n python3-radexreader
+%files
 %license LICENSE
 %doc README.md
 %ghost %{py_puresitedir}/radexreader*egg-info/
